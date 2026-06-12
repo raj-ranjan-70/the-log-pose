@@ -1,1 +1,80 @@
 @import "tailwindcss";
+
+@theme {
+  --color-primary: #00FA9A;
+  --color-primary-light: #4DFFB8;
+  --color-primary-medium: #A5FFD8;
+  --color-primary-bg: #E8FFF5;
+  --color-brand-light: #F0FFF9;
+  
+  --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FCFDFD;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 250, 154, 0.2);
+  border-radius: 4px;
+  border: 2px solid #FCFDFD;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 250, 154, 0.4);
+}
+
+/* Premium animation details */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translateY(0px) scale(1.05);
+  }
+  50% {
+    transform: translateY(15px) scale(1);
+  }
+}
+
+.animate-float-slow {
+  animation: float 12s ease-in-out infinite;
+}
+
+.animate-float-reverse-slow {
+  animation: float-reverse 15s ease-in-out infinite;
+}
+
+/* Premium glassy border cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 250, 154, 0.08);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(0, 250, 154, 0.25);
+  box-shadow: 0 10px 40px rgba(0, 250, 154, 0.04), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+/* Base styling additions */
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
