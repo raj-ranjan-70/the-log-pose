@@ -78,3 +78,49 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+@keyframes aerial-wave-wash {
+  0% {
+    transform: translateY(-20vh) scaleY(0.7) skewX(-2deg);
+    border-radius: 48% 52% 42% 58% / 50% 46% 54% 50%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.1;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  45% {
+    /* Peak wave roll forward */
+    transform: translateY(65vh) scaleY(1.05) skewX(1deg);
+    border-radius: 44% 56% 40% 60% / 54% 48% 52% 46%;
+    opacity: 0.75;
+  }
+  60% {
+    /* Washing onto dry sand and starting to dissolve */
+    transform: translateY(85vh) scaleY(0.95) skewX(-1deg);
+    border-radius: 46% 54% 44% 56% / 48% 52% 48% 52%;
+    opacity: 0.45;
+  }
+  80% {
+    /* Retreating water foam */
+    transform: translateY(105vh) scaleY(0.85) skewX(0deg);
+    border-radius: 50% 50% 48% 52% / 50% 44% 56% 50%;
+    opacity: 0.05;
+  }
+  100% {
+    transform: translateY(120vh) scaleY(0.75) skewX(2deg);
+    border-radius: 48% 52% 42% 58% / 50% 46% 54% 50%;
+    opacity: 0;
+  }
+}
+
+@keyframes ocean-tide {
+  0%, 100% {
+    transform: translateY(0) scale(1) rotate(-35deg);
+  }
+  50% {
+    transform: translateY(2.5vh) scale(1.015) rotate(-35.5deg);
+  }
+}

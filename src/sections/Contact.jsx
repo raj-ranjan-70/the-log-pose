@@ -42,7 +42,7 @@ const LinkedinIcon = ({ size = 24, ...props }) => (
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const emailAddress = "rajranjan.contact@gmail.com"; // Configurable email address
+  const emailAddress = "rajranjan707077@gmail.com"; // Updated email address
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(emailAddress);
@@ -60,15 +60,15 @@ export default function Contact() {
     },
     {
       name: "LinkedIn",
-      url: "https://linkedin.com/in/raj-ranjan-dev", // Configurable placeholder
+      url: "https://www.linkedin.com/in/rajranjan70/", // Updated LinkedIn URL
       icon: <LinkedinIcon size={24} />,
-      label: "Connect on LinkedIn",
+      label: "@rajranjan70",
       color: "hover:border-blue-600 hover:text-blue-600",
     },
   ];
 
   return (
-    <section id="contact" className="w-full py-28 px-6 md:px-12 bg-slate-50/20 relative">
+    <section id="contact" className="w-full py-16 px-6 md:px-12 bg-transparent relative">
       <div className="max-w-5xl mx-auto">
         
         {/* Section Header */}
@@ -107,13 +107,17 @@ export default function Contact() {
             </h3>
             
             <div className="mt-auto flex items-center justify-between gap-3 p-3 bg-slate-50 rounded-2xl border border-slate-100">
-              <span className="text-xs font-medium text-slate-600 font-mono truncate">
+              <a
+                href={`mailto:${emailAddress}`}
+                className="text-xs font-semibold text-slate-600 font-mono truncate hover:text-[#00FA9A] transition-colors cursor-pointer"
+                title="Click to send email"
+              >
                 {emailAddress}
-              </span>
+              </a>
               
               <button
                 onClick={handleCopyEmail}
-                className="p-2 bg-white hover:bg-slate-100 text-slate-500 hover:text-slate-800 rounded-xl border border-slate-200 transition-colors relative"
+                className="p-2 bg-white hover:bg-slate-100 text-slate-500 hover:text-slate-800 rounded-xl border border-slate-200 transition-colors relative cursor-pointer"
                 aria-label="Copy email to clipboard"
               >
                 <AnimatePresence mode="wait">
@@ -155,7 +159,7 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: (index + 1) * 0.1, ease: "easeOut" }}
-              className={`flex flex-col p-8 border border-emerald-100/30 rounded-3xl bg-white shadow-sm hover:shadow-md transition-all duration-300 group ${link.color}`}
+              className={`flex flex-col p-8 border border-emerald-100/30 rounded-3xl bg-white shadow-sm hover:shadow-md transition-all duration-300 group cursor-pointer ${link.color}`}
             >
               <div className="p-3 bg-slate-50 group-hover:bg-[#E8FFF5]/70 group-hover:text-emerald-800 text-slate-500 rounded-2xl w-fit mb-8 transition-colors duration-300">
                 {link.icon}

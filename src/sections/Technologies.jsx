@@ -34,7 +34,7 @@ export default function Technologies() {
   };
 
   return (
-    <section id="technologies" className="w-full py-24 px-6 md:px-12 bg-white relative">
+    <section id="technologies" className="w-full py-12 px-6 md:px-12 bg-transparent relative">
       <div className="max-w-5xl mx-auto">
         {/* Section Header */}
         <div className="mb-16 text-center md:text-left">
@@ -64,7 +64,7 @@ export default function Technologies() {
                 borderColor: "rgba(0, 250, 154, 0.4)",
                 boxShadow: "0 8px 30px rgba(0, 250, 154, 0.05)"
               }}
-              className="flex flex-col p-5 border border-slate-100 rounded-2xl bg-slate-50/50 hover:bg-white transition-colors duration-300 cursor-default relative group"
+              className="flex flex-col p-5 border border-slate-100 rounded-2xl bg-slate-50/50 hover:bg-white transition-colors duration-300 cursor-pointer relative group"
             >
               {/* Top Accent Dot */}
               <div className="absolute top-4 right-4 w-2 h-2 rounded-full bg-slate-200 group-hover:bg-[#00FA9A] transition-colors" />
