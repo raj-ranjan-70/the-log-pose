@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { motion } from "framer-motion";
 
 const technologies = [
@@ -14,7 +15,7 @@ const technologies = [
   { name: "Docker", category: "DevOps" },
 ];
 
-export default function Technologies() {
+const Technologies = memo(function Technologies() {
   const containerVariants = {
     hidden: {},
     visible: {
@@ -81,4 +82,6 @@ export default function Technologies() {
       </div>
     </section>
   );
-}
+});
+
+export default Technologies;

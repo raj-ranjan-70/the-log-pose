@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 const GithubIcon = ({ size = 16, ...props }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -53,7 +55,7 @@ const MailIcon = ({ size = 16, ...props }) => (
   </svg>
 );
 
-export default function Footer() {
+const Footer = memo(function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -107,4 +109,6 @@ export default function Footer() {
       </div>
     </footer>
   );
-}
+});
+
+export default Footer;

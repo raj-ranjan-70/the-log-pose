@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, memo } from "react";
 import { motion } from "framer-motion";
 import CountUp from "../components/CountUp";
 
-export default function Stats({ projectsCount = 0, techCount = 0 }) {
+const Stats = memo(function Stats({ projectsCount = 0, techCount = 0 }) {
   const [visitorCount] = useState(() => {
     // Persistent visitor simulation using localStorage
     const baseline = 4820;
@@ -48,4 +48,6 @@ export default function Stats({ projectsCount = 0, techCount = 0 }) {
       </div>
     </section>
   );
-}
+});
+
+export default Stats;

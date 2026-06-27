@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Copy, Check } from "lucide-react";
 
@@ -40,7 +40,7 @@ const LinkedinIcon = ({ size = 24, ...props }) => (
   </svg>
 );
 
-export default function Contact() {
+const Contact = memo(function Contact() {
   const [copied, setCopied] = useState(false);
   const emailAddress = "rajranjan707077@gmail.com"; // Updated email address
 
@@ -185,4 +185,6 @@ export default function Contact() {
       </div>
     </section>
   );
-}
+});
+
+export default Contact;

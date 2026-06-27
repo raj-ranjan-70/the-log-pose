@@ -58,11 +58,11 @@
   animation: float-reverse 15s ease-in-out infinite;
 }
 
-/* Premium glassy border cards */
+/* Premium glassy border cards - optimized for performance */
 .glass-card {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   border: 1px solid rgba(0, 250, 154, 0.08);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02), inset 0 1px 1px rgba(255, 255, 255, 0.8);
 }
@@ -82,7 +82,6 @@ body {
 @keyframes aerial-wave-wash {
   0% {
     transform: translateY(-20vh) scaleY(0.7) skewX(-2deg);
-    border-radius: 48% 52% 42% 58% / 50% 46% 54% 50%;
     opacity: 0;
   }
   10% {
@@ -94,24 +93,20 @@ body {
   45% {
     /* Peak wave roll forward */
     transform: translateY(65vh) scaleY(1.05) skewX(1deg);
-    border-radius: 44% 56% 40% 60% / 54% 48% 52% 46%;
     opacity: 0.75;
   }
   60% {
     /* Washing onto dry sand and starting to dissolve */
     transform: translateY(85vh) scaleY(0.95) skewX(-1deg);
-    border-radius: 46% 54% 44% 56% / 48% 52% 48% 52%;
     opacity: 0.45;
   }
   80% {
     /* Retreating water foam */
     transform: translateY(105vh) scaleY(0.85) skewX(0deg);
-    border-radius: 50% 50% 48% 52% / 50% 44% 56% 50%;
     opacity: 0.05;
   }
   100% {
     transform: translateY(120vh) scaleY(0.75) skewX(2deg);
-    border-radius: 48% 52% 42% 58% / 50% 46% 54% 50%;
     opacity: 0;
   }
 }
@@ -123,4 +118,59 @@ body {
   50% {
     transform: translateY(2.5vh) scale(1.015) rotate(-35.5deg);
   }
+}
+
+/* Optimized CSS animations for decorative elements */
+@keyframes blob-float-1 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -40px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+}
+
+@keyframes blob-float-2 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(-40px, 30px) scale(0.95);
+  }
+  66% {
+    transform: translate(30px, -50px) scale(1.15);
+  }
+}
+
+@keyframes compass-wiggle {
+  0%, 100% {
+    transform: rotate(175deg);
+  }
+  50% {
+    transform: rotate(185deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-blob-1 {
+  animation: blob-float-1 12s ease-in-out infinite;
+}
+
+.animate-blob-2 {
+  animation: blob-float-2 15s ease-in-out infinite;
+}
+
+.animate-compass-needle {
+  animation: compass-wiggle 3s ease-in-out infinite;
 }

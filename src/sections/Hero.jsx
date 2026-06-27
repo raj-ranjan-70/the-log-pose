@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 
@@ -22,30 +23,22 @@ const LogPoseCompass = () => (
     <div className="absolute w-3 h-3 rounded-full bg-slate-800 z-20 shadow-sm" />
     <div className="absolute w-1 h-1 rounded-full bg-[#00FA9A] z-30" />
 
-    {/* Floating Rotating Compass Needle */}
-    <motion.div
-      animate={{ 
-        rotate: [175, 185, 175], // Points downwards (approx 180 degrees) with minor floating oscillation
-      }}
-      transition={{ 
-        duration: 3, 
-        repeat: Infinity, 
-        ease: "easeInOut" 
-      }}
-      className="absolute w-2 h-[75%] flex flex-col justify-between items-center z-10 origin-center"
+    {/* Floating Rotating Compass Needle - Optimized to pure CSS wiggling */}
+    <div
+      className="absolute w-2 h-[75%] flex flex-col justify-between items-center z-10 origin-center animate-compass-needle will-change-transform"
     >
       {/* North Arrow Pointer (Green Accent) */}
       <div className="w-0 h-0 border-l-[4px] border-r-[4px] border-b-[36px] border-l-transparent border-r-transparent border-b-[#00FA9A] filter drop-shadow-[0_2px_4px_rgba(0,250,154,0.3)]" />
       {/* South Arrow Pointer (Dark slate) */}
       <div className="w-0 h-0 border-l-[4px] border-r-[4px] border-t-[36px] border-l-transparent border-r-transparent border-t-slate-700" />
-    </motion.div>
+    </div>
 
     {/* Subtle pulsing glow behind needle */}
     <div className="absolute w-8 h-8 rounded-full bg-[#00FA9A]/15 filter blur-md z-0 group-hover:bg-[#00FA9A]/25 transition-colors" />
   </motion.div>
 );
 
-export default function Hero() {
+const Hero = memo(function Hero() {
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -66,29 +59,6 @@ export default function Hero() {
     },
   };
 
-  const blobVariants = {
-    animate1: {
-      x: [0, 30, -20, 0],
-      y: [0, -40, 20, 0],
-      scale: [1, 1.1, 0.95, 1],
-      transition: {
-        duration: 12,
-        repeat: Infinity,
-        ease: "easeInOut",
-      },
-    },
-    animate2: {
-      x: [0, -40, 30, 0],
-      y: [0, 30, -50, 0],
-      scale: [1, 0.95, 1.15, 1],
-      transition: {
-        duration: 15,
-        repeat: Infinity,
-        ease: "easeInOut",
-      },
-    },
-  };
-
   return (
     <section id="home" className="relative w-full min-h-[92vh] flex items-center justify-center overflow-hidden bg-transparent px-6 md:px-12 py-20">
       
@@ -98,17 +68,13 @@ export default function Hero() {
       {/* Radial Gradient overlay to fade grid */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,transparent_85%)] z-0" />
 
-      {/* Floating Animated Ambient Blobs */}
-      <motion.div
-        variants={blobVariants}
-        animate="animate1"
-        className="absolute w-72 h-72 md:w-96 md:h-96 rounded-full bg-gradient-to-tr from-[#00FA9A]/10 to-[#A5FFD8]/10 filter blur-3xl top-1/4 left-1/10 z-0 pointer-events-none"
+      {/* Floating Animated Ambient Blobs - Optimized using CSS animations & radial gradients to avoid expensive blur filters */}
+      <div
+        className="absolute w-72 h-72 md:w-96 md:h-96 rounded-full bg-[radial-gradient(circle,rgba(0,250,154,0.15)_0%,rgba(165,255,216,0.08)_45%,transparent_70%)] top-1/4 left-[10%] z-0 pointer-events-none animate-blob-1 will-change-transform"
       />
       
-      <motion.div
-        variants={blobVariants}
-        animate="animate2"
-        className="absolute w-80 h-80 md:w-[450px] md:h-[450px] rounded-full bg-gradient-to-tr from-[#4DFFB8]/8 to-[#E8FFF5]/20 filter blur-3xl bottom-1/4 right-1/10 z-0 pointer-events-none"
+      <div
+        className="absolute w-80 h-80 md:w-[450px] md:h-[450px] rounded-full bg-[radial-gradient(circle,rgba(232,255,245,0.22)_0%,rgba(77,255,184,0.08)_45%,transparent_70%)] bottom-1/4 right-[10%] z-0 pointer-events-none animate-blob-2 will-change-transform"
       />
 
       {/* Main Content Area */}
@@ -185,4 +151,6 @@ export default function Hero() {
       </motion.div>
     </section>
   );
-}
+});
+
+export default Hero;

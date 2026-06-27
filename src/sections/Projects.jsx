@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, memo } from "react";
 import { Search } from "lucide-react";
 import ProjectCard from "../components/ProjectCard";
 import SkeletonLoader from "../components/SkeletonLoader";
 import ErrorComponent from "../components/ErrorComponent";
 
-export default function Projects({ projects = [], loading = true, error = null, onRetry }) {
+const Projects = memo(function Projects({ projects = [], loading = true, error = null, onRetry }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTech, setSelectedTech] = useState(null);
   const [sortBy, setSortBy] = useState("newest");
@@ -182,7 +182,7 @@ export default function Projects({ projects = [], loading = true, error = null, 
               
               {/* Category Sticky index (Left Column) */}
               <aside className="w-full lg:w-1/4 sticky top-28 z-10 bg-transparent hidden lg:block select-none">
-                <div className="p-5 border border-emerald-100/20 rounded-2xl bg-white/50 backdrop-blur-sm shadow-sm flex flex-col gap-2">
+                <div className="p-5 border border-emerald-100/20 rounded-2xl bg-white/95 shadow-sm flex flex-col gap-2">
                   <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest block mb-2 border-b border-slate-100 pb-1.5">
                     Islands Index
                   </span>
@@ -275,4 +275,6 @@ export default function Projects({ projects = [], loading = true, error = null, 
       </div>
     </section>
   );
-}
+});
+
+export default Projects;
